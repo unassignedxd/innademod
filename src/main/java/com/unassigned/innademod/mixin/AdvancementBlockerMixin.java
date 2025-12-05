@@ -21,7 +21,7 @@ public class AdvancementBlockerMixin {
     @Inject(at=@At("HEAD"), method="grantCriterion", cancellable=true)
     public void grantCriterion(AdvancementEntry advancement, String criterionName, CallbackInfoReturnable<Boolean> cir)
     {
-        RegistryKey<World> currentDim = owner.getWorld().getRegistryKey();
+        RegistryKey<World> currentDim = owner.getEntityWorld().getRegistryKey();
         String dimIdString = currentDim.getValue().toString();
 
         if (InnaDeModAutoConfig.INSTANCE.blockedDimensions.contains(dimIdString)) {

@@ -4,16 +4,13 @@ import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.minecraft.entity.player.ItemCooldownManager;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
-import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -42,7 +39,7 @@ public class InnaDeMod implements ModInitializer {
 		// Block advancements in configured dimensions
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
 			ServerPlayerEntity player = handler.player;
-			Identifier dimId = player.getWorld().getRegistryKey().getValue();
+			Identifier dimId = player.getEntityWorld().getRegistryKey().getValue();
 
 			if (config.blockedDimensions.contains(dimId.toString())) {
 				System.out.println("[InnaDeMod] Blocking advancements for " + player.getName().getString() + " in " + dimId);
@@ -63,7 +60,7 @@ public class InnaDeMod implements ModInitializer {
 									String command = alias.command;
 									if (command.startsWith("/")) command = command.substring(1);
 									try {
-										ctx.getSource().getServer().getCommandManager().executeWithPrefix(ctx.getSource(), command);
+										ctx.getSource().getServer().getCommandManager().parseAndExecute(ctx.getSource(), command);
 										return 1;
 									} catch (Exception e) {
 										System.err.println("[InnaDeMod] Failed to execute alias command: " + e.getMessage());
@@ -86,7 +83,7 @@ public class InnaDeMod implements ModInitializer {
 	private static void playRespawnSound(ServerPlayerEntity player) {
 		if(InnaDeModAutoConfig.INSTANCE.enableRespawnSound)
 		{
-			player.getWorld().playSound(
+			player.getEntityWorld().playSound(
 					null,
 					player.getBlockPos(),
 					PLAYER_RESPAWN,
