@@ -3,7 +3,7 @@
 	"id": "innademod",
 	"version": "${version}",
 	"name": "Inna de Mod",
-	"description": "Inna de mod!!!!!!!!!!!!!",
+	"description": "Adds a custom respawn sound, chunk loaders, and shared cured-villager discounts.",
 	"authors": [
 		"Blake (unassigned) :)!",
 		"street cred: hyper"
@@ -20,6 +20,9 @@
 			"com.unassigned.innademod.InnaDeMod"
 		]
 	},
+	"mixins": [
+		"innademod.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",

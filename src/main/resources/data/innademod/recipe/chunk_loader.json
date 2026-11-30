@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "OOO",
+    "ONO",
+    "OOO"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "N": "minecraft:netherite_block"
+  },
+  "result": {
+    "id": "innademod:chunk_loader",
+    "count": 1
+  }
+}
